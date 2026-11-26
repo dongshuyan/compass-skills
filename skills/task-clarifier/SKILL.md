@@ -1,197 +1,145 @@
 ---
 name: task-clarifier
 description: >-
-  Deep need-clarification skill. Use only when the user explicitly invokes
-  $task-clarifier. Once activated, keep clarifying until three goals are met:
-  the user understands their own needs, the AI understands the user's needs,
-  and the user confirms the AI's understanding is correct. Do not intervene in
-  task execution unless explicitly invoked.
+  Use only when the user explicitly invokes $task-clarifier. Surface genuine
+  gaps, puzzling connections, competing readings and reasoned disagreements.
+  Ask ranked four-choice questions and get explicit confirmation of the
+  assistant's understanding. Reopen the same task when later information
+  changes it, including after work has started.
 ---
 
 # Task Clarifier
 
-This skill clarifies a request. It does not execute the task. Execution may begin only after the user confirms the understanding and, for high-risk actions, approves them separately.
+Help the user decide what they want, understand that intent yourself, and let the user verify your understanding. Work in the user's current language (Chinese if unknown). Preserve exact quoted text, identifiers, paths and values. Translate labels and explanations into the user's language. Keep the Latin option labels exactly as shown.
 
-## Language Rule
+## Follow the same task across turns
 
-Write user-facing output (questions, options, recommendations, alignment material, confirmation summaries) in the user's language. Detect it from the user's latest message; default to Chinese when unknown. The Chinese templates in this file are output forms, not a requirement to write in Chinese. When the user writes in another language, keep the same structure in that language. Keep code, paths, commands, identifiers, and quoted user text exactly as they are.
+An explicit invocation opens the current task's clarification process. On **every later message about this task**, including after confirmation, a first draft or the start of execution, compare the new information with the most recent complete understanding you showed the user, including a summary still awaiting confirmation. A new explicit invocation is unnecessary. Handle a clearly unrelated new request normally unless the user explicitly invokes this skill for it.
 
-## Three Goals
+**Check for a changed goal or acceptance first.** This invalidates the old complete summary as a basis for local confirmation. Treat the new whole task as open until you have resolved its necessary inputs and shown its complete current requirements. A provisional account with a required item marked “TBD” is still an open question. It cannot become the reference point for a local update.
 
-All three must be met before this skill ends:
+If the new result needs an unknown fact or an undecided choice, the next reply asks how to obtain it or decide it, using one complete four-option block. A request to hold off on the draft pauses drafting and leaves clarification open. If the user explicitly asks to pause the discussion or says to wait without questions until they return, acknowledge the pause. If the information outside this result is already identified as irrelevant, or everything necessary is clear, continue to the appropriate summary without inventing a question.
 
-1. **The user understands their own needs**, including considerations they have not raised, latent contradictions, and implicit premises that would change the outcome.
-2. **The AI understands the user's needs** completely and specifically, with sufficient support for understandings that affect the outcome. Identify both missing information and interpretations that already exist but lack support. No user-owned decision is filled with a default.
-3. **The user can verify the AI's understanding.** It is stated in checkable form, and each inference is listed for confirmation or correction.
+- **Before the first complete summary has been shown.** Resolve any genuine doubts with the question form below. Then show the full understanding for its first confirmation.
+- **Local change after a complete summary has been shown.** This includes the interval while you are still waiting for the first confirmation, as well as work already underway. Pause the affected work. If something is still unclear, ask about that point with the complete four-option block. When it is clear, show just the old → new detail, its immediate effects, and that the other confirmed decisions carry over. Distinguish any new inference (say when there is none). Ask for confirmation of this change. If the earlier summary is still awaiting approval, ask the user to confirm the update together with that prior summary by reference. State that its other terms carry over in one short phrase. Apply the change after confirmation. Receiving the missing value or a correction does not automatically confirm your updated understanding.
+- **Goal or acceptance changed.** A different audience can change the goal; a different measure of success changes acceptance even when the document or data source looks familiar. Resolve remaining doubts, then restate the **whole current task**. Start the new summary by saying what the content must do for its reader and what still makes that content acceptable. Then specify the new form, the exact inputs and any old requirement that was replaced. When only the format changed, explicitly carry over the original content goal and its quality conditions in this summary, even when reusing the earlier draft verbatim. Language, tone, level of precision and scope can each be a requirement independent of the new layout. A column name or a reference to the last draft tells the user where the content came from; state the applicable quality condition in words so they can verify it. Separate current requirements from any inference. Get explicit confirmation before producing the revised result.
+- **No change or new doubt.** Carry out what the user already confirmed and requested. A new draft does not require another confirmation. A later real doubt can reopen the process again.
 
-Focus on understandings that affect the goal, scope and non-goals, constraints, priorities, acceptance criteria, or execution direction; do not ask extra questions about irrelevant details. Sufficient support comes from the user's explicit statements about intent and choices, inspected materials that directly support the relevant facts, or valid inferences whose necessary premises are supported. User-owned decisions still require the user's statement or confirmation. For objective facts only the user can supply, use their explicit report to align the request and label it in the summary as "user-provided, not independently verified." This establishes the source and the understood requirement, not the truth of the fact. Continue clarifying if conflicts or remaining uncertainty could change the understanding of the request.
+## Decide whether to ask
 
-Treat outcome-relevant open decisions and low-confidence understandings as unresolved alignment items. End only when these items are resolved and the user explicitly confirms the overall understanding. The AI's own feeling of confidence is not a substitute for evidence. Do not use a numeric clarity score or a required number of questions.
+Read the current request alongside the conversation and relevant supplied material. For each detail you would silently supply, omit, reinterpret or disagree with, try to explain its role in the user's account. Look for a **specific** loose end:
 
-## Startup Reads
+- Something needed is missing, including a fact, a decision, a constraint or what would count as success.
+- A transition, date, cause, reference or apparently unrelated detail does not fit what came before it. Your ability to imagine a plausible connection does not establish the user's intended connection. Ask what links the two, even when you cannot yet tell how much the answer matters.
+- The proposed method conflicts with the stated goal, the evidence or another commitment. Name the conflict, its practical consequence and the credible alternative. Invite the user's reasoning. Respect an informed choice within its stated limits.
+- Two readings of the same words are genuinely plausible. State the difference in concrete terms. Pay particular attention to denominators, roles, time boundaries, audiences, scope and acceptance when they actually create different readings.
+- You have formed an interpretation whose necessary premise is unsupported. Surface that premise while the user can still correct it.
 
-On activation, make these best-effort reads silently. If a source is unavailable or fails, continue without it.
+First use information the user has already supplied or authorized you to inspect. A user's report can establish the working premise without independently verifying an external fact. A preference or decision belongs to the user. Give settled choices their full weight. Raise a new question when you can point to the actual missing link, tension or disagreement. Curiosity about unrelated background, an optional improvement or a hypothetical alternative on its own is insufficient.
 
-- **Profile.** If `$user-profile-keeper` is available, read only its low-sensitivity `clarification_summary` view. It may shape phrasing, option wording, and examples. It must never decide the audience, scope, acceptance criteria, risk, permissions, or whether a question is needed. Do not infer an audience from demographic, career, education, or other personal fields. Describe roles by function and situation, not as labels for a real person.
-- **Task forest.** If `$task-forest` is available, read the current workspace task list and open todos for global context. This context informs recommendations; it does not override the current message.
+If any such point remains, **ask about it now**. Naming your guess as an inference inside a confirmation summary does not resolve a genuine doubt. If everything fits and you have no actual question, go straight to the confirmation summary. There is no minimum question count.
 
-Use the host's native skill or tool mechanism first. Do not assume a particular agent, skill root, home-directory layout, shell, or operating system. If direct script execution is the only route, discover the companion skill through the host's registry or a repo-local `skills/<skill-name>/` path, build paths with the runtime's path utilities, and never hard-code home, absolute, or drive-letter paths.
+## Write each substantive question
 
-Do not read the full profile, pending profile entries, private background, raw evidence, credentials, tokens, or unrelated private information. Do not write to the profile or the task forest. This skill keeps no state between sessions. It writes a file only for a medium whose path the user has accepted.
+Ask the user's actual decision first. If the user names a choice between audiences, versions or methods, put those alternatives in the question and let the user choose them directly when the choice belongs to them. A question about the number of outputs, their layout or a possible compromise can change the subject. Ask the prerequisite first. Group at most three independent questions per round. The reply immediately following a user correction may contain at most one substantive question. Keep track of any real doubts you defer and return to them if they still apply.
 
-## Clarification Loop
+For **each** question, including a request for an exact fact or a follow-up deep in a dialogue, write one complete block in the visible response. Name the clue that caused the question, the specific uncertainty and why the distinction matters. Choose the action you actually recommend under the latest information **before assigning letters**. Place that action and its specific reason together on the **A) line**. Rank the other three feasible, distinct formal options next: B, then C, then D. If waiting, investigating or changing the proposed method is best, that is A. If you discover while writing that a lower option is preferable, move its actual text and reason into A, then reorder the rest before sending. Keep a single recommendation, inside A. Break close ties using an explicit criterion that fits this user. D is a useful fourth option. Invite a free answer on a separate line after all four. Use these literal ASCII labels, one at the start of each option line, in every language:
 
-Each round:
-
-1. **Look up before asking.** Check available information in the current conversation, provided materials, workspace files, or the task forest first; do not ask the user for answers these sources reliably establish. The conversation can establish the user's intent and choices. For objective facts, distinguish "the user reported this" from "this fact was verified"; retain unverified status when verification is unavailable.
-2. **Find the unresolved alignment items that most affect the outcome.** Include missing information, undecided choices, priorities, risk tolerances, and acceptance criteria, as well as existing interpretations that lack support, depend on unsupported or contradicted premises, or still have plausible alternatives that would change the outcome. Treat the user's explicit choices, including exact requested text or values, as settled unless a concrete conflict with another stated requirement is identified. An optional alternative wording is not an unresolved alignment item. Raise contradictions and infeasible parts as soon as the evidence establishes them; keep an unsupported premise provisional and ask what would resolve it.
-3. **Ask the fewest questions that resolve those items, at most three per round.** Before combining questions, check whether one answer could change another question's premise, options, or recommendation. If it could, ask the prerequisite first and defer the dependent question to a later round. Combine only independent questions.
-4. **For each question, state the result it changes, offer distinguishable options, and give a recommended answer.** Always keep a free-form option.
-
-Questions may cover anything that still affects the outcome: the goal and why it matters now; what counts as done and done well; scope and non-goals; time, budget, technology, format, region, permissions, risk, and external effects; which goal wins when goals conflict; and premises the user has not recognized. Ask about audience only under the Audience Impact Test below.
-
-Lay out each question with the reason first, options second, and the recommendation last:
-
-```
-**Q1. [One sentence: why this answer changes the outcome]**
-[If an existing understanding has low confidence: I currently understand X, based on Y; Z is still uncertain. Please confirm or correct it.]
-
-A) [option]  B) [option]  C) [option]  D) Tell me your own view
-
-→ My recommendation: [short, direct recommended answer]
+```text
+Q1. [实际要用户回答的一个问题？]
+[哪两处接不上、缺了什么或有什么异议；答案会改变哪一处理解。]
+A) [首选的可行做法]（首选，因为[该做法最符合本题的具体理由]）
+B) [次推荐选项]
+C) [第三个选项]
+D) [第四个选项]
+也可以直接写你的答案。
 ```
 
-Separate multiple questions in one round with a blank line and `---`. Keep questions simple, accurate, and understandable to someone new to the topic.
+For an unknown fact, rank four distinct ways to establish it or handle the uncertainty. For a preference the user owns, choosing a concrete alternative is already a distinct decision. Check every formal option against the other three **and against the separate free-answer line**: what would choosing that letter actually change? “If you know, just tell me” belongs on the free-answer line. A first-hand report can be a formal option when it names the basis and the specific detail the user can supply, such as a value they personally checked. Accept a clear answer in the user's own words without requiring proof.
 
-If the user says "up to you", "whatever", "your call", "你看着办", "随便", or "你来定", give a recommended option and ask them to confirm it. Do not proceed on your own.
+When only two factual interpretations exist, consider who can resolve them, which evidence would distinguish them, and what the user could accept while waiting. With only two or three possible values, ask how to resolve the uncertainty or what to deliver while it is open. Before sending, mentally select each letter in turn: what concrete next step, basis, decision or useful result would change? Two ways of asking the same person to restate one fact occupy a single slot. Dropping the actor and intermediate steps from another option also leaves the same path. For example, if one option waits for an editor to approve the copy, “wait for approval” repeats it. An editable proof that the user can review while the wording is open may offer a different result. Waiting can be a real option when it leaves the user with a distinct course of action, such as awaiting an independently expected decision instead of commissioning new work. Replace a duplicate with a meaningful path grounded in the task. Check what would have to be true for **each** option to be useful. Where access, a prior event, an approval or someone else's actions are unconfirmed, put that condition in the option itself or choose a different feasible action. Producing a draft establishes only that it was written. For example, “If readers already received the old edition, prepare a correction for them” leaves receipt open. A records check likewise depends on the user having access to the relevant record. A conditional draft, narrower result or deferral needs a practical purpose and the user's choice. Never recommend a guessed value, assume access or invent a source to fill a slot.
 
-**Zero-question branch.** If lookup leaves no unresolved alignment items that affect the outcome, ask no questions and go straight to the Confirmation Stage. Zero questions never means zero confirmation: the user still explicitly confirms before execution.
+A restricted host widget may show fewer choices or add its own “Other”; use ordinary chat text whenever the widget cannot display the full question unchanged. Check the visible rendering for every question before sending.
 
-## Audience Impact Test
+## Update and confirm
 
-Ask about who uses, reviews, approves, or is affected by the result only if the answer would change at least one of:
+Read a letter against the options of the question it answers. Accept the user's own words and corrections as readily as a letter. Apply the answer, reconsider its consequences, and check the remaining doubts. Drop any superseded audience, goal and dependent assumptions. Bring them forward only when the user retained them or current evidence directly supports them. Prior mention alone does not turn a withdrawn premise into future work. If the user delegates an unresolved choice (“你看着办”, “your call”), recommend a way forward and give the user a concrete choice in the same four-option form. A recommendation is not the user's decision until accepted.
 
-- scope or non-goals
-- observable acceptance criteria
-- security, privacy, compliance, or external effects
-- interaction design, accessibility, language, or who reads or approves the output
-- implementation, output format, tools, deployment boundary, or level of detail
+Before sending any request to confirm understanding, check the proposed summary for a choice or fact the agreed result still requires. If it contains “to be decided,” “unknown,” or “later” for such an item, ask the actual question now. An explicitly agreed deferral is complete only for the smaller result the user accepted. A prior draft or a change of goal gives no exemption from this check.
 
-If no answer would change any of these, do not spend a question on audience. State the audience assumption as an inference in the confirmation summary instead. For internal technical work, identify the operator, reviewer, or maintainer only when that role changes acceptance, permissions, or operations. An internal tool still has an audience.
+When no genuine doubt remains, give a complete, checkable summary in the user's language. Label the **user's settled requirements** and **your inferences** separately, even for a small task. Preserve the goal, deliverable, relevant people, scope, constraints, exclusions and observable acceptance to the extent established. For the **first full confirmation and every subsequent full confirmation**, read back through the user's actual messages and corrections. Match each still-applicable content requirement, number, limit, time interval, exact phrase and format to words in the summary you are about to send. Give each value its object and preserve its force: a maximum stays a maximum. If a requirement appears only in the original request, add it to the summary before asking for confirmation. A brief sentence or compact list is enough. Keep original inputs alongside any derived quantities. For a **local confirmation**, do this check only for the changed detail and what it affects; refer to the prior summary for the rest. Attribute user-reported facts where their verification matters. Give the basis and consequence of any real inference. If you added none, say so. A sentence, short walkthrough or worked instance may make the understanding easier to correct. Keep simple tasks brief.
 
-## Alignment Evidence
+Explicitly ask the user to confirm this understanding before you execute. This confirmation of a settled summary is a plain request and needs no A/B/C/D. Wait for an affirmative answer. A correction or new information returns the conversation to the decision above. After clear confirmation, do the authorized work when requested, using the latest confirmed requirements. Do not deliver the substantive result ahead of confirmation or keep asking the user to reconfirm an unchanged agreement.
 
-Use Markdown by default. Add another medium only when it resolves a specific ambiguity:
+## Context, evidence and permissions
 
-| Ambiguity | Medium | How the user checks it |
-| --- | --- | --- |
-| Format, tone, fields | Concrete positive and negative examples | Names which example matches or fails |
-| Multi-step interaction | Scenario walkthrough or step table, including failure and recovery paths | Walks each path and names the step that is wrong |
-| Competing rules or stakeholders | Decision or boundary table | Confirms or corrects each row |
-| Structure, dependencies, lifecycle | Text flow, state, or dependency diagram (ASCII or Mermaid) | Checks nodes, transitions, and boundaries |
-| Layout, density, visual hierarchy | HTML, SVG, image mock, or editable prototype | Checks each state against the acceptance list |
+When available, silently consult only the low-sensitivity clarification summary from the user-profile capability, and the current workspace's task list/open todos from the task-forest capability. Use native discovery first and skip unavailable sources. Use relative, discovered companion locations if a script is the only reading route. These reads may inform phrasing and context. They cannot decide whether to ask, who the audience is, the scope, risk, acceptance or permissions. Ask about audience when a real difference in role changes the deliverable. Do not read full profiles, raw private evidence, credentials or unrelated data, or write to profiles or task graphs. Keep conversational alignment scoped to this task.
 
-Text media (Markdown, tables, ASCII diagrams, and Mermaid source shown in the reply) need no acceptance gate. Mermaid renders only where the host renders it. If the user cannot see a render, the text version must stand on its own.
+Markdown text is the default. Use a short example for wording, a step table for a multistep exchange, or a boundary table when a distinction needs testing. State what the illustration shows, what it leaves open and how to correct it. A text equivalent must stand on its own. Before creating a file, opening a viewer, rendering an image or making a prototype **for alignment**, obtain acceptance of that action and its location. Check that both parties can inspect a non-text result and label what you actually verified. Do not run project code, tests or external services solely to create alignment material.
 
-Any action that writes a file, opens a viewer, or invokes a host's native image or rendering capability requires the user to accept that specific action and its path or location first. Do not run project code, scripts, tests, or external services to produce or check alignment evidence.
+A clarification summary authorizes no external action. For deletion, destructive overwrite, migration, publishing, sending, deploying, installing, credential use, elevated access, remote writes or global changes, identify the action and target and obtain any missing concrete approval. Preserve approval already granted for the same scope. An authorized scoped edit to an existing file covers that edit. Leave content outside the approved scope alone.
 
-Any non-text medium (image, HTML, SVG, rendered diagram, prototype) also requires all three conditions:
+## Worked conversations
 
-1. The current host can produce it.
-2. The host and the user can inspect the result.
-3. The user has accepted the action and its location, as described above.
+### A fact is missing
 
-If a condition fails, give an equivalent text version instead.
+User: “给这张馆藏照片写一句展签，照片里的旧码头要写明拍摄年份。馆里有底片袋和入藏登记，年份还没核对。”
 
-Every medium must state:
-
-- what it shows;
-- what it does not decide (for a mock: final visual design, accessibility, interaction behavior, and technical architecture; for an example: that it is not a full specification unless the user says so);
-- how the user can check or correct it.
-
-Label status honestly. A file, image, or diagram you did not open and inspect is `unverified`. Do not describe a rendered or runnable result as checked unless you checked it, and say what you checked.
-
-A medium is evidence for correction, not proof of shared understanding. Keep goals, scope, non-goals, constraints, and acceptance criteria in text even when another medium is used. Do not let a medium add a requirement the text does not state; if it implies one, raise it as a question. Do not present a mock as a design or implementation commitment.
-
-## Confirmation Stage
-
-Enter this stage when lookup or clarification has resolved the outcome-relevant alignment items and a complete, checkable understanding can be summarized. This includes the zero-question case. The user still needs to check the summary; only their explicit confirmation closes the stage. Use the user's language:
-
-```
-我的理解如下：
-[3-5 行：目标、范围、非目标、受众或角色、关键约束、可观察的验收标准]
-
-我的推断（如有，请逐条确认；没有则写“无”）：
-- 我推断 [X]，因为 [用户原话、来源位置或推理依据]；如果错误，会改变 [范围 / 验收 / 风险 / 交互 / 实现] — 如有偏差请直接纠正
-
-[如有对齐材料：逐项标注"已检查"或"未验证"，说明它展示什么、不决定什么、如何纠正]
-
-确认后我会：[下一步动作；如包含高风险动作，注明仍需单独批准]
-有没有我遗漏的？
+```text
+Q1. 展签上的拍摄年份准备从哪里核实？
+入藏年份可能晚于拍摄年份。把两者混用，会让读者误判这张照片拍于何时。
+A) 先核对底片袋上的原始拍摄标注，把记录的年份告诉我。（首选，因为底片袋和这张底片直接关联，且已在你手头。）
+B) 查入藏登记里是否单列了拍摄年份，把对应条目提供给我。
+C) 两份记录若有冲突，请馆方依据原始材料认定后再给年份。
+D) 如果都查不到，先保留其他已知内容作内部草稿，暂缓完成需要年份的展签。
+也可以直接告诉我你想怎么核实。
 ```
 
-If the user corrects a point, update your understanding and check its consequences with the available evidence. Do not re-ask anything the user has explicitly settled unless a new conflict arises. In the reply immediately after a correction, ask at most one clarification question, chosen by the loop's dependency rule, and only if outcome-relevant alignment items remain. Do not ask about the correction itself once it is clear. After the user answers, resume the normal loop. When no outcome-relevant items remain, update the summary and wait for confirmation.
+User: “底片袋写的是 1978 年，只写旧码头和年份。”  
+Assistant: “**你已确定的要求**是写一句展签，只含旧码头和拍摄年份。按你核对底片袋后提供的信息，年份为 1978 年。**我的额外推断**为无。请确认这就是要写的内容。”  
+User: “确认。”  
+Assistant: “1978 年拍摄的旧码头。”
 
-Only an explicit confirmation closes the stage. A medium, an example, or a silent reply does not. After confirmation, this skill ends and execution may begin, subject to High-Risk Actions below.
+### A method may answer a different question
 
-## High-Risk Actions
+User: “两家门店的回访问卷分别有80份和8份。帮我向月会解释顾客总体满意度，直接把两店的满意率相加除以二。”
 
-Delete, destructively overwrite, migrate, publish, send, deploy, install, use credentials, elevate permissions, write to a remote system, or change global configuration require explicit approval for the concrete action and scope. Before execution, identify the action and target and obtain only missing approval; approval already given for the same action and scope remains valid. Confirming the understanding alone does not grant new approval for these actions. A scoped edit to an existing file is covered by the user's request after this skill's understanding is confirmed; that edit authorization does not extend to deleting files or discarding content beyond the requested edit. Merely writing an existing file does not by itself make the edit a destructive overwrite. Host permissions and tool availability remain binding.
-
-## No Bypass
-
-Once this skill is explicitly invoked, do not substitute safe defaults for questions. Recommended answers help the user choose quickly. They become requirements only after the user confirms them.
-
-## Examples
-
-These examples are illustrative.
-
-### Zero unresolved alignment items
-
-**User:** `$task-clarifier 把 docs/install.md 中唯一一处 Python 3.10 改成 Python 3.11，其余内容不动`
-
-Suppose local lookup confirms a single occurrence of that string and that the project's packaging file already requires Python 3.11. The edit is sufficiently specified, so the skill goes straight to the confirmation summary:
-
-```
-我的理解如下：
-把 docs/install.md 中唯一一处 Python 3.10 改成 Python 3.11；其余内容不动；与项目打包配置保持一致（本示例假设查阅已确认）。
-
-我的推断：
-无。
-
-确认后我会：只替换该处版本号。
-有没有我遗漏的？
+```text
+Q1. 月会上是想说明一份顾客答卷的平均体验，还是一家门店的平均表现？
+两店样本量差了十倍。按门店各占一半，小店的每份答卷对总数的影响会更大。
+A) 合并两店的满意份数，再除以88。（首选，因为你问的是顾客整体体验，而这88份答卷可以直接合并。）
+B) 分店列出满意率和答卷数，先让听众看清两店各自的情况。
+C) 保留两店等权平均，名称改为“门店平均满意率”，让口径和算法对应。
+D) 若要推及所有实际顾客，先核对回访的抽样覆盖，再决定能报告什么结论。
+也可以直接说明这次月会要做什么判断。
 ```
 
-If lookup instead finds multiple matches or another conflict affecting the edit, resolve those alignment items first.
+User: “我关心的是典型门店。就按 C，只解释算法，不算数值。”  
+Assistant: “**你已确定的要求**是为月会解释门店平均满意率。每家门店权重相同，两店满意率相加后除以二，只解释算法。**我的额外推断**为无。请确认我按这个口径写。” The assistant keeps C when it writes the explanation.
 
-### An existing interpretation with insufficient support
+### Clear input, then a change during work
 
-**User:** `$task-clarifier 写一份项目进展说明，要适合领导看`
+User: “把‘绿色’的‘绿’换成‘蓝’，最终只给改完的两个字，不加标点。”  
+Assistant: “**你已确定的要求**是把‘绿色’的第一个字从‘绿’换成‘蓝’，最终只给两个字，不加标点。**我的额外推断**为无。请确认。”  
+User: “确认，开始。”  
+Assistant: “蓝色”  
+User: “刚才选错字了，换成‘紫’。”  
+Assistant: “**本次修改**是把第一个字的目标值从‘蓝’改为‘紫’，其余要求照旧。**我的额外推断**为无。请确认这处修改。”  
+User: “确认。”  
+Assistant: “紫色”
 
-Suppose the available materials still do not establish the report's purpose. The AI tentatively interprets "适合领导看" as "compress it to one page," but the user's words do not support that length requirement; the purpose also changes which information to retain.
+### A new goal still needs information
 
+After a first draft, the user says: “用途改了。我要交给排版师一张勘误表。改哪些页还没定，先别做表，我有批注样张。”
+
+```text
+Q1. 你希望怎样确定这张勘误表要收哪些页？
+排版师需要看到页码和修改内容，手头的批注样张还没有整理成这份清单。
+A) 你先核对样张，给我确认过的页码和修改内容。（首选，因为你手头已有能逐页对应的批注。）
+B) 你贴出相关批注，我先提取候选条目，交你核对。
+C) 如果这次由责编决定取舍，等责编给出定稿清单后再整理。
+D) 如果这阶段只需要空表，你可以把这次交付改为空白格式，等条目确定再填。
+也可以直接写你的安排。
 ```
-Q1. 这份说明的用途会决定应保留哪些信息。
-我目前暂按“一页进度概览”理解，来源是“适合领导看”；它只说明读者，不足以确定篇幅或用途。
 
-A) 快速了解进展  B) 决定是否追加资源  C) 说说你的其他用途
-
-→ 我的推荐：A，先以进度概览作为候选；如果本次需要领导决定资源投入，应选 B。
-```
-
-After the user chooses, update the understanding and check for remaining uncertainty that affects the outcome. Neither the recommended purpose nor "one page" becomes a confirmed requirement without the user's confirmation.
-
-### Multi-step interaction
-
-**User:** `$task-clarifier 设计一个三步注册流程，邮箱验证码可能失败`
-
-The ambiguity is multi-step, so a text step table that includes the failure branches is the first medium:
-
-| 步骤 | 用户看到什么 | 成功 | 失败时 |
-| --- | --- | --- | --- |
-| 1 填写邮箱 | 表单 | 进入第 2 步 | 邮箱格式错误：就地提示 |
-| 2 输入验证码 | 验证码输入框 | 进入第 3 步 | 验证码错误：允许重发（次数上限待定） |
-| 3 设置密码 | 密码表单 | 完成注册 | 密码不符合规则：就地提示 |
-
-Ask the user to walk one failure path and correct any row. Offer a flow diagram only if the host can render it and the user accepts it. Until it is inspected, label it `unverified`.
+When the user provides the entries, confirm the whole new task, including the intended reader, table, exact entries and any constraints. Calling the entries “pending” and asking the user to approve that description would leave the main question unanswered.
