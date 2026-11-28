@@ -1,4 +1,6 @@
 interface:
   display_name: "Clear Communication"
-  short_description: "Explain clearly while preserving facts and conditions"
-  default_prompt: "Use $clear-communication to organize the supplied material for the current reader. Preserve facts, important conditions, uncertainty, and verification status."
+  short_description: "Lead with what readers need and connect each point"
+  default_prompt: "Use $clear-communication to write for the intended reader. Put the supported answer, action, or starting situation in the opening and make each important point follow from what the reader already knows."
+policy:
+  allow_implicit_invocation: true

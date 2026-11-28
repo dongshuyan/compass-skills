@@ -1,44 +1,23 @@
-# Logic Patterns
+# Logic patterns
 
-This reference gives compact models for choosing an information shape. The examples are illustrative; they are not fixed templates.
+Choose the order by asking what the reader needs in hand to understand the next part. The situations below are hypothetical.
 
-## A pipeline
+## A decision with several reasons
 
-Use a pipeline when later actions require earlier results:
+Suppose a choir has to choose a rehearsal room. A proposal favors the hall because everyone fits and the pianist can hear the back row. Put the attendance estimate and seat count with the capacity claim. Put the pianist’s trial with the claim about hearing. If that trial used an empty hall, keep that limit with its result. A reader can now assess either reason without searching the other one for evidence.
 
-```text
-goal → prerequisites → action → check → outcome or recovery
-```
+## A procedure with a branch
 
-Keep the check beside the action it validates. If a failure changes the next step, branch at the failure instead of hiding it in a final warning.
+To match a replacement button to a coat, first compare a candidate with a remaining button. Try the candidate through the actual buttonhole before sewing it on. If it slips through without fastening, return to the selection step. The fit check belongs before sewing because its result determines whether sewing makes sense.
 
-## A decision tree
+## A network with two routes
 
-Start with the observable condition, then name the branch and its consequence:
+Suppose two walking routes join at a footbridge and share the path beyond it. To explain the effect of a bridge closure, begin at the shared crossing. Trace each approach back to the walkers affected, then describe any documented detour from the point where it diverges. To give directions from a particular gate, begin at that gate instead. Both orders preserve the same junctions. Listing one whole route after the other can hide their shared dependency.
 
-```text
-What is the current state?
-├─ state A → do A → verify A
-└─ state B → do B → if B fails, recover or stop
-```
+## A loop with an observable end
 
-Do not list branches before telling the reader how to identify them.
+In a rehearsal, the conductor repeats a passage so the players can practice entering together. The cue prompts an entrance. What the conductor hears determines whether to repeat the passage or move on. State what each repetition lets the players adjust. If the source leaves the stopping decision to the conductor, preserve that discretion.
 
-## A network
+## A reveal across time
 
-For a system with many relationships, give the reader a map before enumerating nodes:
-
-```text
-entry point → central nodes → dependent nodes
-                         ↘ feedback or cross-link
-```
-
-Explain why the chosen traversal is useful. A network description may have a reading order without claiming that the system itself is linear.
-
-## A narrative reveal
-
-An opening result, flashback, or delayed explanation works when it creates a question and later answers it. Give the reader enough orientation to know whose result it is, when it matters, or what question is being answered. Each reveal should reduce a stated uncertainty rather than introduce an unrelated fact.
-
-## A review pass
-
-Mark each major unit with the relation it has to the previous one: `because`, `therefore`, `however`, `for example`, `if`, `after`, `while`, or `this changes`. Missing or contradictory relations are candidates for a bridge sentence, reorder, split, or explicit uncertainty label.
+A stagehand in the wings hears the opening cue while the prop chair is still beside her. The chair can take her back to the afternoon she carried it there. Anchor that memory in the earlier rehearsal, then use the next sound from the live stage to bring her back. The reader can follow whose memory this is and why it matters before learning what she does with the chair.

@@ -1,34 +1,20 @@
 # Sources and attribution
 
-Clear Communication combines instructions for choosing information, organizing an explanation, and checking that the result preserves the source. Its examples are hypothetical and were written for this skill.
+The two legacy adaptations retain their original MIT notices. Additional references below inform the guidance through links and original paraphrases. The worked situations in this package are illustrative.
 
-## Writing principles
+## Legacy sources
 
-| Source | Inspected revision | Contribution |
-| --- | --- | --- |
-| [GPT with Taste](https://github.com/NB-Corp/gpt-with-taste/tree/079fb262b4d7932515ba4e6341fd57b6f2122f4a) | 079fb262b4d7932515ba4e6341fd57b6f2122f4a | Reader-first organization, selection of information that helps the current task, and removal of repetitive process reporting. |
-| [plain-english](https://github.com/Tradelord223/plain-english/blob/d108f2b61544cdabb33cd67f6365faf3f51259a9/skills/plain-english/SKILL.md) | d108f2b61544cdabb33cd67f6365faf3f51259a9 | Preservation of facts, conditions, negation, certainty, operational state, and exact technical names. |
-| [International Plain Language Federation definition, reproduced by Clarity](https://www.clarity-international.org/) | Institutional page checked on 2026-10-19 | Evaluating communication by whether the intended audience can locate, understand, and apply the information it needs. |
+- Reader-first selection and the removal of repetitive process narration draw on GPT with Taste. The complete upstream notice includes its helper attribution. [Pinned source](https://github.com/NB-Corp/gpt-with-taste/tree/079fb262b4d7932515ba4e6341fd57b6f2122f4a) · [MIT notice](licenses/gpt-with-taste.txt)
+- Guidance on conditions, negative statements, certainty, exact terms, and work status draws on plain-english. The original package records the revision linked here. The historical source link was reported unavailable in a later check. [Recorded source](https://github.com/Tradelord223/plain-english/blob/d108f2b61544cdabb33cd67f6365faf3f51259a9/skills/plain-english/SKILL.md) · [MIT notice](licenses/plain-english.txt)
+- The intended audience’s ability to find, understand, and use information also informs the reader check. [Clarity, International Plain Language Federation definition](https://www.clarity-international.org/)
 
-The first two projects informed and were adapted into the writing guidance. Their original MIT notices are included in [GPT with Taste's license](licenses/gpt-with-taste.txt) and [plain-english's license](licenses/plain-english.txt).
+## Openings and supporting detail
 
-This package contains writing instructions and examples. It does not contain the upstream installers, hook implementations, model-instruction replacement machinery, or TOML helper. The GPT with Taste license is retained in full, including its upstream helper attribution.
+- Starting with the reader’s task and available evidence informs the order of editing. The CDC’s separate treatment of main message, position, and emphasis informs the check on the opening itself. [Plain-writing guidance](https://github.com/diego-quiroga/plain-writing/blob/49919866efe619c6689946774234025894b948a3/SKILL.md#L25) · [CDC Clear Communication Index, core items 1–3](https://www.cdc.gov/ccindex/pdf/clear-communication-user-guide.pdf)
+- Keeping support with its governing claim draws on guidance for paragraph openings, Google’s example of a detail outside the paragraph’s topic, and an academic introduction discussed in a Tsinghua writing lecture. [Plain-writing-skill guidance](https://github.com/docwriter-org/plain-writing-skill/blob/f0d3630983ac7a82aa580f1c1509d72df739ee12/skills/plain-writing/SKILL.md#L94) · [Google, Paragraphs](https://developers.google.com/tech-writing/one/paragraphs) · [Tsinghua AIR writing lecture](https://air.tsinghua.edu.cn/info/1007/1359.htm)
+- A later paragraph can develop a distinction the reader has already encountered. In a procedure, one action can supply what the next requires. Applying those ideas to conversational replies is a design choice. [Harvard Writing Center, Transitions](https://writingcenter.fas.harvard.edu/transitions) · [Google, Procedures](https://developers.google.com/style/procedures)
+- The opening of *Alice’s Adventures in Wonderland* illustrates orientation before a reveal. RFC 8259 supplies the grammar for a standalone JSON text. Field selection and order in a particular deliverable come from its requested contract. [Chapter 1](https://github.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel/blob/master/src/epub/text/chapter-1.xhtml) · [RFC 8259, section 2](https://www.rfc-editor.org/rfc/rfc8259#section-2)
 
 ## Evaluation references
 
-| Source | Inspected revision | Contribution and limit |
-| --- | --- | --- |
-| [plain-writing-skill evaluation procedure](https://github.com/docwriter-org/plain-writing-skill/blob/f0d3630983ac7a82aa580f1c1509d72df739ee12/evals/README.md) | f0d3630983ac7a82aa580f1c1509d72df739ee12 | Same-task, same-model comparisons and anonymous judging. Its reported rule-following results do not establish a benefit for this skill. |
-| [Agrawal and Carpuat, 2024: Do Text Simplification Systems Preserve Meaning? A Human Evaluation via Reading Comprehension](https://aclanthology.org/2024.tacl-1.24/) | TACL 12, pages 432-448 | Reading-comprehension questions as an aid to checking meaning preservation. Such questions cover only part of a document, so they supplement a full check of important information. |
-
-These are methodological references; this package does not redistribute their datasets, evaluation code, paper, or reported results as its own.
-
-## Evidence and runtime boundaries
-
-The skill defines a workflow for a language model to follow. Package validation and successful installation check its structure and availability; they do not measure reader comprehension or guarantee that every response improves.
-
-The core instructions use no host-specific tool names, absolute machine paths, shell commands, scripts, model settings, network services, or hardware interfaces. Hosts determine discovery, invocation, permissions, and context retention. The optional OpenAI interface file supplies display metadata and is not required to read or follow the skill.
-
-## Local skill-design references
-
-The package structure and routing guidance were also checked against the repository's [skill design protocol](../../run-history-skill-builder/references/skill-design-protocol.md) and [skill-writing tutorial](../../../skill-writing-tutorial.html). They support few strong routes, progressive disclosure, explicit evidence and state gates, and small verifiable checks. They are design inputs for this package, not evidence that the communication behavior has been benchmarked.
+Comparison on a shared task and questions about what a reader can infer informed the sample expectations. The packaged prompts illustrate intended behavior. They supply no performance result for this skill. [Plain-writing-skill evaluation procedure](https://github.com/docwriter-org/plain-writing-skill/blob/f0d3630983ac7a82aa580f1c1509d72df739ee12/evals/README.md) · [Agrawal and Carpuat, *Do Text Simplification Systems Preserve Meaning?*](https://aclanthology.org/2024.tacl-1.24/)

@@ -1,102 +1,45 @@
-# Information-Selection Examples
+# Worked examples
 
-These examples are hypothetical package examples, not project or experiment
-results. They show how to preserve the relationships that affect a reader's
-next decision.
+These examples use invented situations. Each edit turns on something the reader needs to know at that point.
 
-## Turn a record into usable instructions
+## Which record can answer the question?
 
-The reader needs to know how to start with a newly installed note tool. The
-source says: open NoteBox and choose **New note**; content is saved in the
-current browser. One real save operation was checked. A cloud-sync button is
-visible but the service is not connected. The maintenance log lists 23 local
-checks, `sync_enabled=false`, and a plan to organize logs later. Clearing
-browser data deletes local notes; closing the window does not.
+A visitor asks who made a bowl. The catalogue names its donor, and the maker field is blank.
 
-Better:
+> The catalogue leaves the bowl’s maker unidentified. It lists Ana Vale as the donor.
 
-> Open NoteBox and choose **New note** to begin. Your notes are saved in the
-> current browser. The save operation has been checked; cloud sync is not
-> connected yet, so another device cannot read these notes through the sync
-> button. Closing the window does not delete notes, but clearing browser data
-> does.
+Opening with Ana’s name alone would invite the visitor to read a donation credit as a maker credit. The first sentence answers as far as this particular record allows.
 
-The rewrite keeps the start action, storage location, verified scope, sync
-limit, and the two different deletion consequences. The check count, internal
-flag, and future log plan stay in the maintenance record because they do not
-change this reader's next action. A maintenance audit could need them again;
-the omission rule depends on the reader and task.
+## Who needs to act?
 
-## Keep state and evidence together
+A workshop has issued two kinds of passes. Friday is the exchange deadline for blue passes. Green passes already admit their holders.
 
-Source: the change is complete, eight local tests pass, and Windows has not
-been tested.
+> Blue-pass holders must exchange their passes by Friday to enter the workshop. Green-pass holders can enter with their current passes.
 
-Misleading:
+A blue-pass holder can stop after the first sentence and still act correctly. The second sentence resolves the other group’s case.
 
-> The fix is complete and works on Windows.
+## 从一个具体细节引出下一问
 
-Better:
+读者想知道套色版画为什么要给纸定位。这里先解释颜色怎样落到纸上，再解释定位的作用。
 
-> The change is complete and eight local tests pass. Windows still needs a
-> runtime check.
+> 这幅版画要把两块版上的颜色印到同一张纸上，定位是为了让两次印出的图形对齐。第一块版印红色花瓣，第二块版印黑色轮廓。
+>
+> 印黑色轮廓时，怎么找回花瓣的位置？印第一遍前，印工先在台面上标出纸角的位置。换版后，把纸角放回标记处，轮廓就能落在预定的位置。
 
-The point is to keep the work state beside the evidence boundary. Shorter
-sentences alone do not make the claim safer.
+读到“黑色轮廓”时，读者已经知道花瓣在纸上了，因此有理由关心第二遍怎么对准。若在这里插入油墨配方，即使加上“接下来”，也会打断这个问题。
 
-## Put conditions next to the operation they qualify
+## What did the check establish?
 
-Source: read requests may be retried. Write requests may be retried only when
-they carry an idempotency key, and the same key represents the same operation.
+A librarian has checked the map drawer for a missing chart. The chart was absent there. A second cabinet still awaits inspection.
 
-Easy to misread:
+> I checked the map drawer and found no chart there. The second cabinet still needs checking.
 
-> Retry failures, and remember to use an idempotency key.
+If the inspection has only begun, the opening changes to “I’m checking the map drawer for the chart.” The empty drawer is a finding only after inspection. Neither update settles whether the library holds the chart elsewhere.
 
-Better:
+## Keep a machine-readable decision usable
 
-> A read request may be retried. A write request may be retried only
-> when it carries an idempotency key; reuse that same key when retrying the
-> same operation.
+A gallery accepts framed prints for an exhibition. A submission record describes a print but leaves framing unspecified. The recipient requests only JSON with `decision` followed by `reason`. The complete response would be the line below, without the surrounding document formatting.
 
-The terminology stays intact, but the reader no longer has to guess which
-request type the condition governs.
+    {"decision":"Eligibility is undetermined","reason":"The record does not say whether the print is framed."}
 
-## Do not turn correlation into a cause
-
-Source: the error has not reappeared after a service restart, and its root
-cause is unknown.
-
-Misleading:
-
-> Restarting the service fixed the problem.
-
-Better:
-
-> The error has not reappeared since the restart. Its root cause is still
-> unknown.
-
-## Preserve a clear short sentence
-
-Source: `Save, then close the window.`
-
-Keep it as written when the task does not require storage details or failure
-handling. Do not add background merely to make the edit look substantial.
-
-## Preserve scholarly evidence strength
-
-Source: on one dataset, A has a higher mean than B. No significance test was
-run, and the observation does not establish causality.
-
-Misleading:
-
-> A is significantly better than B, showing that the mechanism improves
-> performance.
-
-Better:
-
-> On this dataset, A has a higher mean than B. No significance test was run,
-> and this observation does not establish causality.
-
-Keep the manuscript's terminology and citations. This example illustrates an
-evidence boundary; it is not a fixed closing sentence for every paper.
+The decision field can stand alone. Its reason identifies the missing fact without treating a blank entry as a failed requirement.

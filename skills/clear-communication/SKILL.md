@@ -1,76 +1,55 @@
 ---
 name: clear-communication
-description: Use on every turn for all user-visible output, including one-line replies and progress updates. Make the main point easy to find, connect ideas clearly, and preserve the source's meaning. Use alongside task-specific skills.
+description: >-
+  Use as a writer or editor whenever you answer a reader, draft a notice, explain a process, report progress, tell a story, or review someone’s wording. For ordinary user-facing writing, including brief chat replies, open the full SKILL.md and use its checks for what the opening actually tells the reader and how one point leads to the next. Use alongside task-specific skills.
 ---
 
 # Clear Communication
 
-Make every user-visible output easy to follow. The reader should understand why each part appears where it does, how it follows from what came before, and what they should understand or do next. This applies to a short reply, a tutorial, a story, a report, a document, a rewrite, and a review. Scale the depth of the check to the amount and risk of information.
+Give the reader the relationship they came for in the first self-contained statement. Use the requested language and format, or follow the user’s language when none is specified.
 
-Use the requested output language; otherwise follow the user's language. These principles apply to English and Chinese as well as other requested languages.
+## Choose what the opening needs to say
 
-This skill organizes expression. It does not replace a domain skill, invent evidence, or grant permission for an action. When another skill supplies a required workflow, preserve that workflow and use this skill to make its output coherent.
+Write the first self-contained claim in the body or designated field as if it were all the reader would hear. Answer what this recipient can do or conclude from the facts. In a scene, bring forward the event that gives it stakes for the character and leave the intended outcome open. Keep independent work separate. Equally important outcomes can sit side by side.
 
-## Resolve the information before choosing its shape
+If all requirements must be met, identify which are satisfied and name each outstanding one that still governs the reader’s next move. If any listed alternative suffices, one confirmed alternative settles that part of the decision. When the requirements are met, say what can proceed. Keep a fulfilled condition or an uncertainty in the opening when it affects the answer. Missing evidence leaves a fact unconfirmed.
 
-Identify the reader's immediate goal, the source material, the facts and uncertainty that must survive, and the decisions or actions the output should support. Use the current request and available evidence; ask only when missing information would change the answer or operation.
+If the opening already answers the request, keep it, even if it serves another reader too. If it seems relevant but leaves the answer for later, imagine giving the same facts to someone with a different question. When the lead gives both readers only shared background or answers the other person’s question, replace it with the action or relationship the original reader came for. Carry over the conditions and time cues that make it true.
 
-Separate:
+A shop holds fabric until closing and returns unclaimed fabric to stock. The customer asks when to collect it: “Pick up your fabric before the shop closes.” The clerk asks when to release it: “If the fabric is still unclaimed at closing, return it to stock.”
 
-- facts, interpretations, recommendations, and open questions;
-- confirmed decisions from assistant suggestions or working assumptions;
-- completed, attempted, planned, blocked, and unverified work;
-- prerequisites, dependencies, causes, consequences, exceptions, and alternatives.
+- When answering a question, give the supported answer. Correct a mistaken premise when it changes the answer. When the decision depends on a pending result, introduce that result as a condition before the wording can stand alone as a claim that it happened. Say what meeting the condition would establish, and give the go-ahead only if the evidence supports it. If the evidence leaves the relationship itself unknown, say which relationship remains unconfirmed in the opening. Follow with what the evidence does show if that helps the reader.
+- In a notice, put the affected recipient, required action, and operative deadline together when they determine what someone must do. Keep any exception that changes who must act beside the instruction. In a handover, link the recipient’s next action to any condition it still depends on in the first self-contained claim. Report completed work afterward if useful, or lead with the inventory status when that is what the recipient asked for.
+- In a progress update, lead with the finding if you have confirmed it. If the answer is still open, make the specific question the object of the check in the first statement that can stand alone. For example, revise “我先查一下报价单，看看总价含不含运费。” to “我先从报价单上查一下总价含不含运费。” The source or method can appear in that statement or later if useful. A source or tool can itself be the object when that is what the reader wants checked. When several items are in play, choose the one that changes the reader’s next move or determines whether the main deliverable can proceed. State its effect, then cover work that can proceed independently. Distinguish what was planned, attempted, observed, verified, or blocked. A later qualification cannot repair an opening that already claims success.
+- If the reader asks where to start or how to do one step, answer that directly. If they ask how to complete the task, make the first clause that can stand alone state the method. When completion depends on proof, a credential, or an intermediate result, open with how the reader uses it to finish. Explain how to obtain it next. For “How do I collect my coat?” lead with “Give your claim ticket to the attendant to collect your coat.” For “Where do I get the ticket?” answer “At the coat-check desk when you leave your coat.” When a short paragraph suffices, add only the details the reader still needs. Use a list when requested or when readers need to check off steps, find one again, or choose a branch. Keep prerequisites before the actions that use them, with checks and recovery where they affect the next move.
+- In a story, open on what someone does or faces. “At her father’s estate sale, Ada bid her rent money on his violin.” The bid gives Ada something to lose before we know who wins. Keep the viewpoint and place clear, and anchor a flashback when the scene shifts in time.
 
-Do not fill a gap with a plausible detail. If sources conflict or coverage is incomplete, name the conflict or gap next to the affected claim.
+For an exact format, make the designated answer or decision field carry the judgment. Deliver the requested serialization directly. Respect specified fields, order, length, and paragraph relationships. If the user asks for a paragraph that explains the previous one, its content must do that work. Pure JSON must parse as delivered, without a preface, fence, or afterword.
 
-## Choose a structure that matches the relationships
+## Multi-paragraph explanations
 
-Treat the material as a set of ideas and relationships, then choose the simplest shape that preserves those relationships. A logical output does not have to be a single straight line.
+Read the first claim that can stand alone. Make it say what explains the outcome, what the comparison means for this reader, or exactly what the evidence leaves undecided. Give a number directly when the reader asks for it. When figures support a judgment, state the judgment in ordinary words and give the figures as evidence.
 
-- **Sequence or pipeline:** prerequisite → action → result → check. Use for procedures, workflows, and causal progression.
-- **Hierarchy or tree:** whole → parts → details, with the reader's entry point stated first. Use for concepts, systems, and long documents.
-- **Argument or explanation:** question or claim → reason/mechanism → evidence or example → limits and consequence. Use when the reader must understand why.
-- **Branch or state flow:** decision or state → condition → branch → recovery or next state. Use for alternatives, troubleshooting, and conditional instructions.
-- **Graph or network:** introduce the map and the useful entry point, then explain nodes, edges, clusters, and traversal order. Do not force unrelated nodes into a false sequence.
-- **Cycle or feedback loop:** state the initial condition, the repeated transition, the exit condition, and what changes on each iteration.
-- **Narrative or nonlinear reveal:** preserve orientation with time, viewpoint, or reveal signals. Suspense, flashbacks, and a result-first opening are valid when each later reveal explains why it was introduced.
+Work back from what the second paragraph adds. If the first paragraph ends by repeating the answer, replace that recap with the concrete condition, contrast, or effect the next paragraph needs. Start from that detail to corroborate the claim, draw out its implication, or explain the response. Keep a natural sequence in time or a clear parallel when it already connects the paragraphs.
 
-These are choices, not a mandatory template. Use one structure or combine them when the material actually has nested or branching relationships.
+> A tie in the panel’s vote left the choice of winning poem to the guest judge. Each finalist received six votes. The judge reads the poems anonymously.
+>
+> To keep the poets anonymous, the editor will send the judge copies without bylines and save the signed versions for publication.
 
-Explicit user or domain constraints for format, schema, length, serialization, ordering, or required fields take precedence over stylistic preferences. Choose the clearest valid structure inside those constraints and do not add prose that would make a required exact output invalid.
+## Read up to a point in the middle
 
-## Make transitions carry the reasoning
+Give each reason, example, condition, or exception a clear home under the point it supports. Then consider neighboring points at the same level. Stop partway through the draft and read only what the reader has seen. Which concrete detail raises a question worth pursuing? What does the next passage contribute to that question?
 
-For every section, paragraph, or major sentence, check the reader's likely question: “Why are we here now?” Connect it to the previous step with the relevant relation—reason, condition, contrast, example, consequence, dependency, or change of scope. State the relation when the reader would otherwise have to infer it.
+A worked example can expose a distinction that earns a definition. A definition can also give the reader a way to interpret the example. Choose the direction that supplies what this reader needs first. For branches, introduce the condition that selects a path. For a network, follow a relationship relevant to the reader’s goal. For a loop, show what changes on each pass and what ends it.
 
-Order information so that each step has the prerequisites it needs. Put a conclusion first when the task benefits from an immediate answer; delay it when the genre needs a reveal, evidence-first reasoning, or a staged explanation. Do not open with a result that has no orientation, and do not bury the answer under background the reader does not need.
+If the link is sound but hard to see, name the shared object, dependency, or difference. If a passage contributes no premise or answer here, move it to the point it supports or drop it if the task permits. Adding a transition word alone leaves the gap in place.
 
-For long outputs, establish the destination early: say what the reader should understand or do, then provide the first layer needed to reach it, followed by mechanisms, evidence, exceptions, and optional detail. Keep one main question moving through each paragraph. Avoid repeated summaries that make the reader reconstruct the same chain twice.
+## Preserve the meaning through the edit
 
-Short outputs still need a complete local relation. A brief answer may be one sentence, but it should make clear the answer, its condition or reason when material, and the next step when one exists.
+When generating, build the piece from the available evidence. When rewriting, compare the result with the source for material facts, scope, negation, chronology, conditions, numbers, units, names, commands, citations, and uncertainty. Keep each qualification with the claim it limits. A later event alone does not establish a cause. Keep a proposal distinct from a decision and an observation distinct from an explanation.
 
-## Modes
+When reviewing, point to the wording where a reader would draw the wrong conclusion or lose the thread. Suggest the smallest change that fixes it. Preserve clear wording. Use headings or emphasis when they direct attention to a genuine priority. End with a decision or action when the reader needs one. A short answer can end as soon as it answers the question.
 
-Use the same reasoning for three common tasks:
+Apply these checks to the user-visible wording of other skills. Domain requirements, evidence standards, workflows, and permissions still govern the underlying task.
 
-- **Generate:** build a relationship map before drafting; choose a structure and make the transitions visible in the draft.
-- **Rewrite:** preserve facts, scope, negation, certainty, numbers, order, and evidence strength while changing the structure or wording when that improves comprehension.
-- **Review:** locate unexplained jumps, missing prerequisites, orphaned details, mixed states, ambiguous references, buried constraints, and conclusions stronger than their evidence. Suggest the smallest correction that restores the chain.
-
-## Preserve truth and operational state
-
-Keep exact names, commands, paths, identifiers, quotations, citations, units, exceptions, and conditional language when they affect understanding or action. Do not turn “possible” into “certain,” “planned” into “done,” or “not checked” into “works.” Mark hypothetical examples as hypothetical. Keep a recommendation tied to the conditions under which it holds.
-
-## Final check
-
-Before delivering, ask:
-
-1. Can the reader find the answer or destination without assembling scattered fragments?
-2. Does every major move have a reason, dependency, or transition that is visible enough for this reader?
-3. Are facts, interpretations, recommendations, and uncertainty distinct?
-4. Are important conditions, failures, exceptions, and next actions adjacent to the claims they qualify?
-5. Did the chosen shape fit the material, including branches, networks, loops, or nonlinear narrative where those are real?
-6. Did the output preserve the source's meaning, evidence strength, and operational state?
-
-If the material is already clear and complete, preserve it rather than rewriting for appearance. Read [logic-patterns.md](references/logic-patterns.md) when a complex structure needs a worked model, and [examples.md](references/examples.md) when deciding what detail belongs in a reader-facing explanation.
+For branching, linked, or nonlinear material, consult [Logic patterns](references/logic-patterns.md). For worked edits, consult [Examples](references/examples.md). Attribution is in [Sources](references/sources.md).
