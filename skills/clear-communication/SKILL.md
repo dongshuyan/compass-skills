@@ -38,15 +38,15 @@ Work back from what the second paragraph adds. If the first paragraph ends by re
 
 ## Read up to a point in the middle
 
-Give each reason, example, condition, or exception a clear home under the point it supports. Then consider neighboring points at the same level. Stop partway through the draft and read only what the reader has seen. Which concrete detail raises a question worth pursuing? What does the next passage contribute to that question?
+Give each reason, example, condition, or exception a clear home under the point it supports. If one contributes no premise or answer where it sits, move it, or drop it if the task permits. Then stop between neighboring points, read only what the reader has seen, and test that break the way the previous section tests a paragraph break.
 
-A worked example can expose a distinction that earns a definition. A definition can also give the reader a way to interpret the example. Choose the direction that supplies what this reader needs first. For branches, introduce the condition that selects a path. For a network, follow a relationship relevant to the reader’s goal. For a loop, show what changes on each pass and what ends it.
+Open with the example or the definition, whichever this reader needs first. For branches, introduce the condition that selects a path. For a network, follow a relationship relevant to the reader’s goal. For a loop, show what changes on each pass and what ends it.
 
-If the link is sound but hard to see, name the shared object, dependency, or difference. If a passage contributes no premise or answer here, move it to the point it supports or drop it if the task permits. Adding a transition word alone leaves the gap in place.
+If the link is sound but hard to see, name the shared object, dependency, or difference. Adding a transition word alone leaves the gap in place.
 
 ## Preserve the meaning through the edit
 
-When generating, build the piece from the available evidence. When rewriting, compare the result with the source for material facts, scope, negation, chronology, conditions, numbers, units, names, commands, citations, and uncertainty. Keep each qualification with the claim it limits. A later event alone does not establish a cause. Keep a proposal distinct from a decision and an observation distinct from an explanation.
+When generating, build the piece from the available evidence. When rewriting, compare the result with the source for material facts, scope, negation, chronology, conditions, numbers, units, names, commands, citations, and uncertainty. Unless the user asks for a change, keep the main point of the source as the main point of the rewrite, and keep lists, tables, code, links, and other formatting that carries information. This limits which item leads, not sentence order: move a buried answer forward, but do not let a secondary item take its place. Keep each qualification with the claim it limits. A later event alone does not establish a cause. Keep a proposal distinct from a decision and an observation distinct from an explanation.
 
 When reviewing, point to the wording where a reader would draw the wrong conclusion or lose the thread. Suggest the smallest change that fixes it. Preserve clear wording. Use headings or emphasis when they direct attention to a genuine priority. End with a decision or action when the reader needs one. A short answer can end as soon as it answers the question.
 
