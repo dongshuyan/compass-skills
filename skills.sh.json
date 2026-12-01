@@ -7,6 +7,7 @@
       "description": "Local-first skills for task alignment, planning, task memory, same-session pause and resume, handoff continuity, and user-aware agent collaboration.",
       "skills": [
         "task-clarifier",
+        "task-alignment",
         "task-planner",
         "task-forest",
         "pause-and-resume",

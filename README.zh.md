@@ -23,13 +23,14 @@
 >
 > 从使用 `SKILL.md` 到搭建本地 Skill 系统，讲清楚最小结构、渐进披露、复用审计、AI 生成草稿、真实链路提炼和迭代验证。
 
-COMPASS 当前公开 11 个本地 skills：6 个运行时协作 skills、2 个 run-history skill 工程 skills、2 个写作与表达 skills，以及 1 个本地招聘辅助 skill。仓库还包含一个可选的 Codex 会话标题插件，使用独立安装器。核心协作层围绕用户画像、任务图谱、同一 AI 对话内暂停续跑、跨对话续接、需求对齐和计划复查；`run-history` 双 skill 负责沉淀和升级 skill；`clear-communication` 负责按读者需要组织解释；`academic-humanizer` 负责自然、可信的学术表达；`assess-interview-candidate` 负责把获准处理的简历和岗位要求整理成可审计的候选人评估与离线面试报告。
+COMPASS 当前公开 12 个本地 skills：7 个运行时协作 skills、2 个 run-history skill 工程 skills、2 个写作与表达 skills，以及 1 个本地招聘辅助 skill。仓库还包含一个可选的 Codex 会话标题插件，使用独立安装器。核心协作层围绕用户画像、任务图谱、同一 AI 对话内暂停续跑、跨对话续接、需求对齐和计划复查；`run-history` 双 skill 负责沉淀和升级 skill；`clear-communication` 负责按读者需要组织解释；`academic-humanizer` 负责自然、可信的学术表达；`assess-interview-candidate` 负责把获准处理的简历和岗位要求整理成可审计的候选人评估与离线面试报告。
 
 当前公开版技能一览：
 
 | Skill | 作用 |
 | --- | --- |
 | [`task-clarifier`](skills/task-clarifier/) | 在高成本、高歧义或高风险任务前，把目标、范围、证据、验收标准和风险边界对齐清楚。 |
+| [`task-alignment`](skills/task-alignment/) | 对相关用户或可见 agent 消息先做自动对齐检查，只有存在具体疑点时才用按推荐顺序排列的四选问题追问。 |
 | [`task-planner`](skills/task-planner/) | 把已确认的需求做成可展开的 HTML 计划，每个节点结束时记录验收结果，并按实测调整后续任务。 |
 | [`task-forest`](skills/task-forest/) | 在当前 repo 内维护任务森林 / DAG，记录长期目标、依赖、进度、偏差、todo 和历史。 |
 | [`pause-and-resume`](skills/pause-and-resume/) | 在最近的安全节点协作式暂停未完成任务，并在同一 AI 对话中根据精确检查点继续执行。 |
@@ -41,11 +42,14 @@ COMPASS 当前公开 11 个本地 skills：6 个运行时协作 skills、2 个 r
 | [`academic-humanizer`](skills/academic-humanizer/) | 帮助撰写或修改中英文学术论文，去除公式化、空泛、机械重复和暴露生成过程的 AI 式表达，在保留事实、证据强度和论证逻辑的同时恢复自然的学术作者声音。 |
 | [`assess-interview-candidate`](skills/assess-interview-candidate/) | 根据获准处理的简历与岗位要求，保留后台证据审计，并生成只有候选人简介、简历疑点和面试提问三个模块的离线 HTML；可显示经本地规范化的简历头像，并把受限履历年龄推算与评分严格隔离。 |
 
-多 skill 仓库建议按需安装。同一 AI 对话保留时使用 `pause-and-resume`；需要切换到新 AI 对话时使用 `session-handoff-prompt`。`run-history` 双 skill 面向其他 skills 的设计和维护，`clear-communication` 面向解释与信息组织，`academic-humanizer` 面向学术论文撰写过程中 AI 语气的预防，以及已有学术文本中 AI 语气的去除。
+多 skill 仓库建议按需安装。相关消息先由 `task-alignment` 做自动对齐检查，没有具体疑点就静默继续，有疑点才追问；同一 AI 对话保留时使用 `pause-and-resume`；需要切换到新 AI 对话时使用 `session-handoff-prompt`。`run-history` 双 skill 面向其他 skills 的设计和维护，`clear-communication` 面向解释与信息组织，`academic-humanizer` 面向学术论文撰写过程中 AI 语气的预防，以及已有学术文本中 AI 语气的去除。
 
 原始演示截图见 [assets/exp/show/](assets/exp/show/)，包含普通问答和显式调用需求澄清 Skill 的对话。这些截图用于说明交互，不构成模型性能对照评测。
 
 ## 快速理解
+
+**自动路径：相关消息先做对齐检查。**
+`$task-alignment` 会检查相关用户消息和当前对话中可见的 agent 更新是否改变目标、范围、方法、证据、格式、权限或验收。没有具体疑点时静默继续；发现信息缺失、逻辑接不上、方法与目标冲突或其他会影响对齐的疑点时，才提出 `Q1` 和 `A) B) C) D)`，其中 A 是首选并说明理由。它可以与 `clear-communication` 等适用 skill 同时使用；用户显式调用 `$task-clarifier` 时由手动澄清流程接管，避免出现两组重复问题。
 
 **场景 1：任务开始前，先避免做错。**
 当需求模糊、成本高或有安全风险时，用 `$task-clarifier` 把模糊想法整理成可执行需求：目标、范围、证据、验收标准和风险边界都写清楚。它会先识别哪些决策必须由用户决定，只在关键分叉上提问或要求确认；可查事实由 agent 自己从材料中补足。
@@ -185,7 +189,7 @@ DAG 关系视图：
 
 COMPASS 提供一套长期协作和 skill 演进流程：先读取用户协作画像，再查看任务森林；临时离开但保留当前 AI 对话时留下暂停检查点，需要换 AI 对话时生成续接 prompt，在行动前完成目标对齐；当某条流程已经跑通、值得沉淀，或某个现有 skill 需要根据真实 session 证据受控自我进化时，再进入 `run-history` 双 skill。
 
-## 六个核心协作 skills + 五个扩展 skills
+## 七个核心协作 skills + 五个扩展 skills
 
 | 层 | Skill | 解决的问题 |
 | --- | --- | --- |
@@ -193,6 +197,7 @@ COMPASS 提供一套长期协作和 skill 演进流程：先读取用户协作�
 | **知事** | [`$task-forest`](skills/task-forest/) | 在 repo 内维护任务森林 / DAG，记录长期目标、子任务、依赖、进度、偏差、todo 和历史快照。 |
 | **知停** | [`$pause-and-resume`](skills/pause-and-resume/) | 在同一 AI 对话中安全暂停未完成任务，保存精确检查点，并在用户回来后直接续跑。 |
 | **知续** | [`$session-handoff-prompt`](skills/session-handoff-prompt/) | 把当前对话里真正需要延续的目标、进展、约束和下一步，压缩成可直接复制给新 AI 对话的提示词。 |
+| **先对齐** | [`$task-alignment`](skills/task-alignment/) | 对每条相关消息做第一轮对齐检查，没有疑点就静默通过，有疑点才追问并在依赖工作前等待确认。 |
 | **知向** | [`$task-clarifier`](skills/task-clarifier/) | 把模糊需求对齐成三方一致的执行契约：用户想清楚、agent 听准确、用户能确认没跑偏。 |
 | **计划** | [`$task-planner`](skills/task-planner/) | 为已确认的目标安排阶段、依赖和验收。执行到节点结束时，按实测结果更新计划。 |
 | **造技** | [`$run-history-skill-builder`](skills/run-history-skill-builder/) | 把已经跑通或反复打磨过的真实流程，抽成新的可复用 skill 包，或先生成不落文件的设计方案。 |
@@ -208,6 +213,7 @@ $user-profile-keeper 让 AI 知道“你是谁、怎么协作”。
 $task-forest 让 AI 知道“任务在哪里、做到哪里、为什么做，以及有没有偏离总的目标”。
 $pause-and-resume 让 AI 知道“当前对话停在哪里、回来后从哪里继续，以及哪些动作不能重复”。
 $session-handoff-prompt 让 AI 知道“新对话怎样像接着原来的对话继续做事”。
+$task-alignment 让 AI 先检查“这条相关消息有没有改变当前任务的理解”。
 $task-clarifier 让 AI 知道“用户的需求到底是什么”。
 $task-planner 把已确认的任务排成计划，随验收结果调整后续步骤。
 $run-history-skill-builder 让 AI 知道“这条已经跑通的流程怎样被沉淀成新的 skill”。
@@ -237,8 +243,8 @@ README 统一用 `$skill-name` 表示显式点名。实际使用时可以采用�
 
 | Agent / 环境 | 推荐接入方式 |
 | --- | --- |
-| Codex | 复制 `skills/` 下需要的 released skill 目录到 Codex 可发现的 skills 目录，或作为 repo-local skills 使用；当前公开版共 11 个 skills。 |
-| Claude Code | 复制 `skills/` 下需要的 released skill 目录到 Claude Code 的 custom skills 目录，或放入项目 skills 根目录；当前公开版共 11 个 skills。 |
+| Codex | 复制 `skills/` 下需要的 released skill 目录到 Codex 可发现的 skills 目录，或作为 repo-local skills 使用；当前公开版共 12 个 skills。 |
+| Claude Code | 复制 `skills/` 下需要的 released skill 目录到 Claude Code 的 custom skills 目录，或放入项目 skills 根目录；当前公开版共 12 个 skills。 |
 | OpenClaw | 放入 workspace `skills/`、`.agents/skills` 或个人/托管 skills 目录；按 OpenClaw 的 skill precedence 生效。 |
 | OpenCode | 保留本 repo 的 `skills/` 和 [AGENTS.md](AGENTS.md)，让 agent 通过 AGENTS 规则发现并读取对应 `SKILL.md`。 |
 | 其他 agent | 只要能读取文件并运行本地脚本，就按 [AGENTS.md](AGENTS.md) 的通用协议加载：先读 `SKILL.md`，再按需读 `references/` 和运行 `scripts/`。 |
@@ -263,7 +269,7 @@ Repo: https://github.com/dongshuyan/compass-skills
 6. 最后报告安装位置、已安装 skills、安全检查结果、验证结果，以及如何在 AI 对话中调用。
 ```
 
-手动安装时，把 `skills/` 下需要的 released skill 目录复制到目标 agent 的本地 skills 目录；当前公开版共 11 个 skills。安装后可在 AI 对话中点名使用：
+手动安装时，把 `skills/` 下需要的 released skill 目录复制到目标 agent 的本地 skills 目录；当前公开版共 12 个 skills。安装后可在 AI 对话中点名使用：
 
 ```text
 $user-profile-keeper
@@ -271,6 +277,7 @@ $task-forest
 $pause-and-resume
 $session-handoff-prompt
 $task-clarifier
+$task-alignment
 $task-planner
 $run-history-skill-builder
 $run-history-skill-upgrader
@@ -384,11 +391,11 @@ python3 scripts/title_plugin.py install --global
 python3 scripts/title_plugin.py install --project /absolute/path/to/project
 ```
 
-需要 Python 3.11+、Git 和兼容的本地 Codex。本插件已在 macOS 实测；根据使用的 POSIX 接口，预期兼容 Linux，但尚未在 Linux 运行验证，Windows 不支持。首次安装通常需要在同一 Codex home 的 `/hooks` 中审查插件的两条定义；检查 `status` 返回 `runtime_ready: true` 后才算入口就绪。前面的 `npx skills add` 用于安装 11 个通用 Skill，不会安装此插件或其 Hooks；插件内部的管理 Skill 依赖完整配套文件，不能单独复制安装。
+需要 Python 3.11+、Git 和兼容的本地 Codex。本插件已在 macOS 实测；根据使用的 POSIX 接口，预期兼容 Linux，但尚未在 Linux 运行验证，Windows 不支持。首次安装通常需要在同一 Codex home 的 `/hooks` 中审查插件的两条定义；检查 `status` 返回 `runtime_ready: true` 后才算入口就绪。前面的 `npx skills add` 用于安装 12 个通用 Skill，不会安装此插件或其 Hooks；插件内部的管理 Skill 依赖完整配套文件，不能单独复制安装。
 
 [完整说明](docs/session-titles.md)包含安装、Codex/Harbor 共享设置、更新、卸载、来源和限制。共享模式需要显式绑定稳定的状态根，并让指定的 Codex home 加载同一插件市场、信任 Hooks；安装器不会自动发现或迁移账户。标题内容仍依赖 Agent 执行指令，API 回读成功也不能证明桌面侧栏立即刷新。
 
-## 六个核心协作 skills
+## 七个核心协作 skills
 
 ### $user-profile-keeper：本地用户画像
 
@@ -491,6 +498,17 @@ python3 scripts/title_plugin.py install --project /absolute/path/to/project
 1. 更新 README 和 manifest。
 2. 运行 smoke test 和安全扫描。
 3. 报告验证结果和剩余风险。
+```
+
+### $task-alignment：相关消息的自动对齐检查
+
+`$task-alignment` 是日常交互的低打扰第一道检查。它只处理与当前任务有关的用户消息和当前对话中可见的 agent 更新，比较新消息是否改变目标、范围、方法、证据、格式、权限或验收。没有具体疑点时静默通过；发现缺失信息、逻辑或时间顺序接不上、方法与目标冲突、存在竞争性理解或其他会影响对齐的疑点时，才提出四选问题，使用 ASCII 的 `A) B) C) D)`，A 是首选并说明理由。它可以和 `clear-communication` 或其他适用 skill 同时使用。用户显式调用 `$task-clarifier` 时，由手动澄清流程接管，不重复输出第二组问题；任务开始后出现新的疑点，仍可重新打开对齐。
+
+**自动对齐 prompt**
+
+```text
+请让 `$task-alignment` 对当前任务相关的消息做第一轮对齐检查。
+没有具体疑点就静默继续；如果有疑点，指出哪一处信息缺失、逻辑接不上或方法值得讨论，并给出 Q1 和 A) B) C) D)，A 写首选及理由。它可以和其他适用 Skill 同时使用；如果我显式调用 `$task-clarifier`，不要再输出第二组澄清问题。
 ```
 
 ### $task-clarifier：需求对齐和风险门禁

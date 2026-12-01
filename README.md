@@ -24,13 +24,14 @@
 npx skills add dongshuyan/compass-skills --skill '*' -a claude-code
 ```
 
-COMPASS Skills gives AI agents eleven local skills: six runtime collaboration skills, two run-history skill-engineering skills, two writing and communication skills, and one local hiring-support skill. It also includes an optional Codex session-title plugin, installed separately.
+COMPASS Skills gives AI agents twelve local skills: seven runtime collaboration skills, two run-history skill-engineering skills, two writing and communication skills, and one local hiring-support skill. It also includes an optional Codex session-title plugin, installed separately.
 
-The project currently ships eleven `SKILL.md` skills:
+The project currently ships twelve `SKILL.md` skills:
 
 | Skill | Purpose |
 | --- | --- |
 | [`task-clarifier`](skills/task-clarifier/) | Aligns goals, scope, evidence, acceptance criteria, and risk boundaries before ambiguous, costly, or externally visible work. |
+| [`task-alignment`](skills/task-alignment/) | Performs a quiet first-pass alignment check on related messages, asking ranked four-choice questions only when a concrete doubt remains. |
 | [`task-planner`](skills/task-planner/) | Turns an agreed goal into an expandable HTML plan and updates it as the agent checks each result. |
 | [`task-forest`](skills/task-forest/) | Maintains a repo-local task forest / DAG with goals, subtasks, dependencies, progress, deviations, todos, decisions, and conversation history. |
 | [`pause-and-resume`](skills/pause-and-resume/) | Cooperatively pauses unfinished work at a safe boundary and resumes it from a precise checkpoint in the same AI conversation. |
@@ -42,9 +43,9 @@ The project currently ships eleven `SKILL.md` skills:
 | [`academic-humanizer`](skills/academic-humanizer/) | Helps write or revise English and Chinese academic prose by removing formulaic AI-like patterns and restoring a natural scholarly voice while preserving claims, evidence strength, and logical relations. |
 | [`assess-interview-candidate`](skills/assess-interview-candidate/) | Turns an authorized resume and job description into an auditable evidence layer and a concise three-part offline interviewer report, with locally sanitized resume portraits and bounded timeline-age estimates kept outside scoring. |
 
-The optional [Agent Clarity title plugin](docs/session-titles.md) lives under `plugins/clarity-session-titles/`; it has a separate installer and is not one of these eleven portable skills.
+The optional [Agent Clarity title plugin](docs/session-titles.md) lives under `plugins/clarity-session-titles/`; it has a separate installer and is not one of these twelve portable skills.
 
-For multi-skill repositories, install only the functions you actually need. Use `pause-and-resume` when the same AI conversation will remain available; use `session-handoff-prompt` when work must move to a fresh conversation. The `run-history` pair supports skill engineering. Use `clear-communication` to organize explanations for the reader, and `academic-humanizer` to improve academic prose without changing its claims.
+For multi-skill repositories, install only the functions you actually need. Use `task-alignment` as the automatic first-pass check for related messages; use `pause-and-resume` when the same AI conversation will remain available; use `session-handoff-prompt` when work must move to a fresh conversation. The `run-history` pair supports skill engineering. Use `clear-communication` to organize explanations for the reader, and `academic-humanizer` to improve academic prose without changing its claims.
 
 ## Quick Start
 
@@ -70,6 +71,7 @@ After installation, invoke the skills directly in an AI conversation:
 
 ```text
 $task-clarifier
+$task-alignment
 $task-planner
 $task-forest
 $pause-and-resume
@@ -106,6 +108,8 @@ COMPASS organizes that state into six local workflows:
 
 ## How The Core And Meta Skills Work Together
 
+`task-alignment` is the automatic first-pass check for related user or visible-agent messages. It stays silent when no concrete alignment doubt remains, asks ranked `A) B) C) D)` questions when one does, and can run alongside `clear-communication` or another applicable skill. An explicit `$task-clarifier` invocation takes over the full clarification flow, so the two skills do not produce duplicate question blocks.
+
 `task-clarifier` is the entry point for ambiguous, high-cost, high-risk, evidence-sensitive, or externally visible work. It first identifies the user-owned decisions that must be made, asks up to three focused questions with recommended answers when open decisions remain, and can ask no questions when lookup resolves them. It always confirms shared understanding before searching or executing.
 
 `task-forest` records long-running work structure: why a task exists, where it fits, how far it progressed, what changed, and what remains unresolved.
@@ -129,6 +133,7 @@ user-profile-keeper    -> who is the user and how should we collaborate?
 task-forest            -> where does this task fit and is it still aligned?
 pause-and-resume       -> where should this AI conversation stop and continue later?
 session-handoff-prompt -> what should the next AI conversation know to continue now?
+task-alignment       -> is this related message aligned with the current task?
 task-clarifier         -> what should the agent do now?
 task-planner           -> what should we deliver next, and what changed after the last check?
 clear-communication    -> what does this reader need to understand or do?
@@ -249,7 +254,7 @@ python3 scripts/title_plugin.py install --global
 python3 scripts/title_plugin.py install --project /absolute/path/to/project
 ```
 
-Requires Python 3.11+, Git, and a compatible local Codex. This plugin is tested on macOS; Linux is expected to work but has not been exercised, and Windows is unsupported. The first install normally requires reviewing the plugin's two definitions in Codex `/hooks`; `status` must report `runtime_ready: true` before treating the hooks as ready. The generic `npx skills add` commands above install the eleven portable skills; this plugin uses its own installer. Its internal Skill must stay with the complete package.
+Requires Python 3.11+, Git, and a compatible local Codex. This plugin is tested on macOS; Linux is expected to work but has not been exercised, and Windows is unsupported. The first install normally requires reviewing the plugin's two definitions in Codex `/hooks`; `status` must report `runtime_ready: true` before treating the hooks as ready. The generic `npx skills add` commands above install the twelve portable skills; this plugin uses its own installer. Its internal Skill must stay with the complete package.
 
 See [installation, shared Codex/Harbor setup, updates, removal, sources, and limits](docs/session-titles.md). Shared mode is explicit: it binds a stable state root and requires the intended homes to load the same marketplace and trust the hooks. It does not discover or migrate accounts automatically. Title generation still depends on the Agent following instructions; API readback does not establish immediate desktop-sidebar refresh.
 
@@ -356,7 +361,7 @@ Ecosystem map:
 
 ## Compatibility
 
-This section covers the eleven portable skills. The optional [session-title plugin](docs/session-titles.md) requires a compatible local Codex. It is tested on macOS; Linux is expected but untested, and Windows is unsupported.
+This section covers the twelve portable skills. The optional [session-title plugin](docs/session-titles.md) requires a compatible local Codex. It is tested on macOS; Linux is expected but untested, and Windows is unsupported.
 
 COMPASS works across agent runtimes as a `SKILL.md` package with Markdown instructions, YAML frontmatter, optional `references/`, optional `scripts/`, and optional agent metadata.
 

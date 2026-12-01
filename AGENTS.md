@@ -6,8 +6,9 @@ This repository contains agent-agnostic `SKILL.md` skills and an optional Codex 
 
 - Available skills live under `skills/<skill-name>/SKILL.md`.
 - Read each skill's YAML frontmatter `name` and `description` to decide whether it applies.
-- Prefer explicit user invocation such as `$task-clarifier`, `$task-forest`, `$pause-and-resume`, `$session-handoff-prompt`, `$user-profile-keeper`, `$run-history-skill-builder`, `$run-history-skill-upgrader`, `$clear-communication`, or `$assess-interview-candidate`.
-- If no skill clearly applies, continue normally; do not force a skill.
+- Prefer explicit user invocation for skills that require it, such as `$task-clarifier`, `$task-forest`, `$pause-and-resume`, `$session-handoff-prompt`, `$user-profile-keeper`, `$run-history-skill-builder`, `$run-history-skill-upgrader`, or `$assess-interview-candidate`. `$task-alignment` and `$clear-communication` may be selected implicitly for related work and remain available for explicit invocation.
+- When this adapter is in effect without a native mandatory router, treat each new task-related user or visible-agent message as a candidate for the composable `$task-alignment` alignment check. Before using another skill, running a tool, or taking task action, silently compare that message with the latest task understanding. If a concrete alignment doubt remains, follow `skills/task-alignment/SKILL.md`, show its question block, and pause dependent work. If no doubt remains, continue without a clarification block. It may run alongside `clear-communication` or another applicable skill. If the user explicitly invokes `$task-clarifier`, let that explicit-only skill own the full clarification flow and do not add a second question block. Clearly unrelated messages do not interrupt another task.
+- If no other skill clearly applies, continue normally; do not force a skill.
 - `plugins/clarity-session-titles/skills/manage-title/` belongs to the full Codex plugin. Do not copy it into a portable skill root or enable the plugin merely because this repository was opened. Use `scripts/title_plugin.py` only when the user requests installation in a specific scope; hook trust is a separate Codex review step.
 
 ## Loading Protocol
@@ -24,6 +25,7 @@ When a skill applies:
 
 ```text
 Use $task-clarifier to align this task before implementation.
+Use $task-alignment for the automatic first-pass alignment check when the host supports it.
 Use $task-forest to update the task graph for this workspace.
 Use $pause-and-resume to pause this unfinished task in the current conversation; later, continue it from the checkpoint.
 Use $session-handoff-prompt to create a continuation prompt for a fresh session.

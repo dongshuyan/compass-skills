@@ -1,0 +1,6 @@
+interface:
+  display_name: "Task Alignment"
+  short_description: "相关消息自动对齐，有疑点才追问；可与其他 Skill 同时使用"
+  default_prompt: "用 $task-alignment 对齐当前任务。相关用户或可见 agent 消息先检查目标、范围、方法、证据、格式、权限和验收；没有具体疑点就静默继续，有疑点再给 A) B) C) D)，A 项写首选及理由。可与 clear-communication 等适用 Skill 同时使用；显式 $task-clarifier 调用时让位，开工后新疑点仍可重开。"
+policy:
+  allow_implicit_invocation: true
