@@ -52,4 +52,18 @@ When reviewing, point to the wording where a reader would draw the wrong conclus
 
 Apply these checks to the user-visible wording of other skills. Domain requirements, evidence standards, workflows, and permissions still govern the underlying task.
 
+## Write in the target language
+
+Write the reply in the language the reader expects, with the wording a fluent writer of that language would choose. Carry the meaning across, not the sentence pattern of the source. Watch for calques and stacked noun phrases, such as “对于……而言”, “进行……的操作”, “具有……的特点”, “It is worth noting that”, “in order to”, or “leverage”. Prefer ordinary words and natural collocations. Do not shorten a sentence by dropping the condition, negation, cause, source, or uncertainty it carries.
+
+When you rewrite for naturalness, keep the source’s facts exactly. Keep every name, number, date, example, negation, and absolute word as written, such as 不予, 不, never, only, unless, or must. Keep each qualifier the source gives, such as 部分, 一般, 通常, some, usually, younger, or late. Do not add a qualifier, timing, cause, dependency, frequency, recipient, or action that the source does not state, and do not narrow or widen a statement to sound smoother. Keep a state as stated: if something is about to happen, do not say it has happened. Before you finish, check each sentence against the source and remove anything the source does not support.
+
+## Sentence length and paragraphing
+
+Use short sentences where each one carries a single claim. When a long sentence would make the reader hold several conditions at once, split it at a natural break and keep each condition with the claim it limits. A short sentence is not better by default. Keep a longer sentence when splitting would separate a condition from its result. When you split a sentence, carry each qualifier, condition, and exception into the sentence that uses it. A heading or an earlier sentence does not carry a condition for the rest of the text.
+
+Start a new paragraph when the next point is a separate step, reason, stage, or case. Keep a short answer in one paragraph. Do not break paragraphs only for visual rhythm.
+
+Avoid semicolons in ordinary prose. Prefer a period, a comma, or a separate sentence. Keep a semicolon when the user asks for one, when a required format needs one, or when code or a fixed citation needs it.
+
 For branching, linked, or nonlinear material, consult [Logic patterns](references/logic-patterns.md). For worked edits, consult [Examples](references/examples.md). Attribution is in [Sources](references/sources.md).
