@@ -106,7 +106,7 @@ COMPASS organizes that state into six local workflows:
 
 `task-alignment` is the automatic first-pass check for related user or visible-agent messages. It stays silent when no concrete alignment doubt remains, asks ranked `A) B) C) D)` questions when one does, and can run alongside `clear-communication` or another applicable skill. An explicit `$task-clarifier` invocation takes over the full clarification flow, so the two skills do not produce duplicate question blocks.
 
-`task-clarifier` is the entry point for ambiguous, high-cost, high-risk, evidence-sensitive, or externally visible work. It first identifies the user-owned decisions that must be made, asks up to three focused questions with recommended answers when open decisions remain, and can ask no questions when lookup resolves them. It always confirms shared understanding before searching or executing.
+`task-clarifier` is the entry point for ambiguous, high-cost, high-risk, evidence-sensitive, or externally visible work. When you invoke it, it asks up to three ranked four-choice questions per round and goes straight to confirmation when the task is clear. If a different approach would clearly serve your goal better, it explains the benefit and cost and leaves the choice to you. It may check a deciding fact in one or two quick lookups. It asks before a broader investigation and waits for your confirmation before carrying out the task.
 
 `task-forest` records long-running work structure: why a task exists, where it fits, how far it progressed, what changed, and what remains unresolved.
 

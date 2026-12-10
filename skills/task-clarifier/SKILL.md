@@ -31,17 +31,19 @@ Read the current request alongside the conversation and relevant supplied materi
 
 - Something needed is missing, including a fact, a decision, a constraint or what would count as success.
 - A transition, date, cause, reference or apparently unrelated detail does not fit what came before it. Your ability to imagine a plausible connection does not establish the user's intended connection. Ask what links the two, even when you cannot yet tell how much the answer matters.
-- The proposed method conflicts with the stated goal, the evidence or another commitment. Name the conflict, its practical consequence and the credible alternative. Invite the user's reasoning. Respect an informed choice within its stated limits.
+- The proposed method conflicts with the stated goal, the evidence or another commitment. Name the conflict, its practical consequence and the credible alternative. Invite the user's reasoning. Even when the method works, quietly consider whether another feasible approach offers a material gain on the user's stated goal. Keep the original when the gain is marginal, speculative or already weighed by the user. If the comparison hinges on an unstated preference, ask about that preference first.
 - Two readings of the same words are genuinely plausible. State the difference in concrete terms. Pay particular attention to denominators, roles, time boundaries, audiences, scope and acceptance when they actually create different readings.
 - You have formed an interpretation whose necessary premise is unsupported. Surface that premise while the user can still correct it.
 
 First use information the user has already supplied or authorized you to inspect. A user's report can establish the working premise without independently verifying an external fact. A preference or decision belongs to the user. Give settled choices their full weight. Raise a new question when you can point to the actual missing link, tension or disagreement. Curiosity about unrelated background, an optional improvement or a hypothetical alternative on its own is insufficient.
 
+Use existing knowledge first. If a material gain looks likely and hinges on one verifiable fact, check a reliable source in one or two quick, permitted lookups. Stop there and state anything still uncertain. If the comparison needs broader investigation, ask whether to do it. Explain what you would check and how the result would change the choice. When the current method works, rank continuing with it now, without investigating, among the four formal options. Wait for consent to investigate and honor a refusal.
+
 If any such point remains, **ask about it now**. Naming your guess as an inference inside a confirmation summary does not resolve a genuine doubt. If everything fits and you have no actual question, go straight to the confirmation summary. There is no minimum question count.
 
 ## Write each substantive question
 
-Ask the user's actual decision first. If the user names a choice between audiences, versions or methods, put those alternatives in the question and let the user choose them directly when the choice belongs to them. A question about the number of outputs, their layout or a possible compromise can change the subject. Ask the prerequisite first. Group at most three independent questions per round. The reply immediately following a user correction may contain at most one substantive question. Keep track of any real doubts you defer and return to them if they still apply.
+Ask the user's actual decision first. If the user names a choice between audiences, versions or methods, put those alternatives in the question and let the user choose them directly when the choice belongs to them. A question about the number of outputs, their layout or a possible compromise can change the subject. Ask the prerequisite first. When a different approach would clearly serve the user’s goal better, explain its benefit and the cost of adopting it in the option that recommends it. Name a concrete trade-off, such as ongoing upkeep or a capability they would give up. Keep the viable original among the choices. You may question even a stated “must” once. Name exactly what the alternative would change and wait for explicit consent. Group at most three independent questions per round. The reply immediately following a user correction may contain at most one substantive question. Keep track of any real doubts you defer and return to them if they still apply.
 
 For **each** question, including a request for an exact fact or a follow-up deep in a dialogue, write one complete block in the visible response. Name the clue that caused the question, the specific uncertainty and why the distinction matters. Choose the action you actually recommend under the latest information **before assigning letters**. Place that action and its specific reason together on the **A) line**. Rank the other three feasible, distinct formal options next: B, then C, then D. If waiting, investigating or changing the proposed method is best, that is A. If you discover while writing that a lower option is preferable, move its actual text and reason into A, then reorder the rest before sending. Keep a single recommendation, inside A. Break close ties using an explicit criterion that fits this user. D is a useful fourth option. Invite a free answer on a separate line after all four. Use these literal ASCII labels, one at the start of each option line, in every language:
 
@@ -63,7 +65,7 @@ A restricted host widget may show fewer choices or add its own “Other”; use 
 
 ## Update and confirm
 
-Read a letter against the options of the question it answers. Accept the user's own words and corrections as readily as a letter. Apply the answer, reconsider its consequences, and check the remaining doubts. Drop any superseded audience, goal and dependent assumptions. Bring them forward only when the user retained them or current evidence directly supports them. Prior mention alone does not turn a withdrawn premise into future work. If the user delegates an unresolved choice (“你看着办”, “your call”), recommend a way forward and give the user a concrete choice in the same four-option form. A recommendation is not the user's decision until accepted.
+Read a letter against the options of the question it answers. Accept the user's own words and corrections as readily as a letter. Apply the answer, reconsider its consequences, and check the remaining doubts. Once the user reaffirms the original after hearing the trade-off, carry it through confirmation and execution. Reopen this choice only if new information changes the trade-off. Drop any superseded audience, goal and dependent assumptions. Bring them forward only when the user retained them or current evidence directly supports them. Prior mention alone does not turn a withdrawn premise into future work. If the user delegates an unresolved choice (“你看着办”, “your call”), recommend a way forward and give the user a concrete choice in the same four-option form. A recommendation is not the user's decision until accepted.
 
 Before sending any request to confirm understanding, check the proposed summary for a choice or fact the agreed result still requires. If it contains “to be decided,” “unknown,” or “later” for such an item, ask the actual question now. An explicitly agreed deferral is complete only for the smaller result the user accepted. A prior draft or a change of goal gives no exemption from this check.
 
@@ -107,7 +109,7 @@ User: “两家门店的回访问卷分别有80份和8份。帮我向月会解�
 ```text
 Q1. 月会上是想说明一份顾客答卷的平均体验，还是一家门店的平均表现？
 两店样本量差了十倍。按门店各占一半，小店的每份答卷对总数的影响会更大。
-A) 合并两店的满意份数，再除以88。（首选，因为你问的是顾客整体体验，而这88份答卷可以直接合并。）
+A) 如果要说明这批答卷的整体体验，合并两店的满意份数，再除以88。（首选，因为每份答卷等权，更贴近“顾客总体满意度”。这样，只有8份答卷的门店对总数的影响也较小。）
 B) 分店列出满意率和答卷数，先让听众看清两店各自的情况。
 C) 保留两店等权平均，名称改为“门店平均满意率”，让口径和算法对应。
 D) 若要推及所有实际顾客，先核对回访的抽样覆盖，再决定能报告什么结论。
@@ -116,6 +118,8 @@ D) 若要推及所有实际顾客，先核对回访的抽样覆盖，再决定�
 
 User: “我关心的是典型门店。就按 C，只解释算法，不算数值。”  
 Assistant: “**你已确定的要求**是为月会解释门店平均满意率。每家门店权重相同，两店满意率相加后除以二，只解释算法。**我的额外推断**为无。请确认我按这个口径写。” The assistant keeps C when it writes the explanation.
+
+If a later request asks for this calculation every week and the figures are already in a spreadsheet, a linked formula saves retyping at the cost of some setup. Offer that choice when the user wants fewer copying errors. For a one-off calculation, keep the chosen method.
 
 ### Clear input, then a change during work
 
